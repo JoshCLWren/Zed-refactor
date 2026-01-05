@@ -1,0 +1,102 @@
+{
+  "name": "zed-refactor-extract",
+  "displayName": "Zed Refactor Toolkit (Extract Method)",
+  "version": "0.1.0",
+  "description": "Zed extension (B1) that invokes refactor_toolkit.py to extract methods from selections.",
+  "main": "./dist/extension.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -w -p tsconfig.json",
+    "clean": "rimraf dist",
+    "prepare": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/zed-refactor.git"
+  },
+  "keywords": [
+    "zed",
+    "refactor",
+    "extract-method"
+  ],
+  "author": "Zed Refactor Toolkit",
+  "license": "MIT",
+  "engines": {
+    "zed": ">=1.0.0"
+  },
+  "zed": {
+    "id": "refactor.refactor-toolkit",
+    "displayName": "Refactor Toolkit (Extract / Rename / Move)",
+    "description": "Invokes the project's refactor_toolkit.py to perform refactor operations (extract, rename, move).",
+    "activationEvents": [
+      "onCommand:refactor.extractMethod",
+      "onCommand:refactor.rename",
+      "onCommand:refactor.move",
+      "onCommand:refactor.moveFile",
+      "onCommand:refactor.renameSymbolAtCursor"
+    ],
+    "contributes": {
+      "commands": [
+        {
+          "command": "refactor.extractMethod",
+          "title": "Refactor: Extract Method"
+        },
+        {
+          "command": "refactor.rename",
+          "title": "Refactor: Rename Symbol"
+        },
+        {
+          "command": "refactor.move",
+          "title": "Refactor: Move File"
+        },
+        {
+          "command": "refactor.moveFile",
+          "title": "Refactor: Move File"
+        },
+        {
+          "command": "refactor.renameSymbolAtCursor",
+          "title": "Refactor: Rename Symbol"
+        }
+      ],
+      "menus": {
+        "editor/context": [
+          {
+            "command": "refactor.extractMethod",
+            "when": "editorHasSelection"
+          },
+          {
+            "command": "refactor.renameSymbolAtCursor",
+            "when": "editorLangId == python"
+          }
+        ],
+        "project-tree/context": [
+          {
+            "command": "refactor.moveFile",
+            "when": "file_extension == py"
+          }
+        ]
+      }
+    }
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Refactor Extract Method",
+      "properties": {
+        "refactorExtract.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to the Python executable used by the refactor extension (e.g. python, python3, or absolute path to interpreter)"
+        }
+      }
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ],
+  "devDependencies": {
+    "typescript": "^5.1.0",
+    "@types/node": "^20.0.0",
+    "rimraf": "^5.0.0"
+  }
+}
