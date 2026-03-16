@@ -2,9 +2,8 @@ import textwrap
 from pathlib import Path
 import re
 
-import pytest
 
-from refactor_toolkit import RenameTool, RefactorError
+from refactor_toolkit import RenameTool
 
 
 def write_file(path: Path, content: str) -> None:

@@ -1,7 +1,5 @@
-import os
 from pathlib import Path
 import textwrap
-import shutil
 import re
 
 import pytest
